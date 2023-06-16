@@ -46,3 +46,4 @@ for step in solution:
     right = actions[step[1]]
     print("带着{}和{}过河".format(left, right))
 ```
+<br>references : ChatGPT
