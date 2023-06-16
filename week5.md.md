@@ -40,3 +40,4 @@ Transformer模型的应用示例：
 
 这些只是深度学习中Transformer模型的一些常见应用示例，随着研究和技术的不断发展，Transformer在各个领域的应用还在不断扩展和创新。
 
+<br>references : ChatGPT
