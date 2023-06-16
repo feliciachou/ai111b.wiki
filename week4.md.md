@@ -27,3 +27,5 @@ print("生成的文本:")
 print(generated_text)
 
 ```
+
+<br>references : ChatGPT
