@@ -3,4 +3,4 @@
 * # [3](week3.md)
 * # [4](week4.md)
 * # [mid](week5.md)
-* # [final](week8.md)
+* # [final](week6.md)
