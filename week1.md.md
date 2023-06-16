@@ -23,3 +23,4 @@ a, b = linear_regression(x, y)
 
 print("回歸方程式: y =", a, "+", b, "x")
 ```
+
