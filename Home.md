@@ -4,4 +4,3 @@
 * # [4](week4.md)
 * # [mid](week5.md)
 * # [final](week8.md)
-* # [references](ref.md)
