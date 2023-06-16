@@ -110,8 +110,7 @@ YOLO 如何對其輸出進行編碼<br><br>
 的篩檢程式。例如，特徵提取層上的第一層是大小為5x5x3的捲積層。長 5 像
 素，高 5 像素，厚/總共 3 件，具體取決於圖像的通道。
 • 這三個濾鏡將在整個圖像中移動。每個移位將在篩檢程式的輸入和值之間執
-行「點」操作，以便它產生輸出或通常稱為激活圖或特徵圖。特徵圖的流程
-如下圖所示。
+行「點」操作，以便它產生輸出或通常稱為激活圖或特徵圖。
 <br><br>
 • YOLO v3使用暗網的變體，該變種最初在ImageNet上訓練了53層網路。對
 於檢測任務，在其上堆疊了53層，為YOLO v3提供了106層完全捲積底層架構。
@@ -142,7 +141,30 @@ Yolo3框的中心點<br><br>
 的高度。
 <br><br>
 為目標檢測實現 YOLOv3<br><br>
+
 ```
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-3](https://github.com/feliciachou/ai111b/assets/79677946/fdfd5649-15c2-4ab4-9410-e5db9251cd94)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-4](https://github.com/feliciachou/ai111b/assets/79677946/5e09201a-d9d7-495e-b980-641bfc60307c)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-5](https://github.com/feliciachou/ai111b/assets/79677946/252107e5-af95-482c-b17c-1577a0e6b3b5)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-6](https://github.com/feliciachou/ai111b/assets/79677946/2213a315-4a2c-4715-b21d-21c9bae416c4)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-7](https://github.com/feliciachou/ai111b/assets/79677946/c39a6fa3-262a-4d25-9216-45b7b0d9fb54)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-8](https://github.com/feliciachou/ai111b/assets/79677946/d858db63-caad-4cf0-8aa1-0128ccacf5bc)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-9](https://github.com/feliciachou/ai111b/assets/79677946/90df363e-9436-45d7-946a-4a19e69d125a)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-10](https://github.com/feliciachou/ai111b/assets/79677946/85e170a6-2b74-454d-8cd4-bfbb51798a79)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-11](https://github.com/feliciachou/ai111b/assets/79677946/35fda349-480a-4c1d-9385-75b61ebddb71)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-12](https://github.com/feliciachou/ai111b/assets/79677946/f64fa020-aa76-439f-b99e-63148920e7df)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-13](https://github.com/feliciachou/ai111b/assets/79677946/30904f0e-2cd0-4bc9-8adc-11a23099e77b)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-14](https://github.com/feliciachou/ai111b/assets/79677946/673e4531-7e7c-4b13-b86f-c8984cb3b02d)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-15](https://github.com/feliciachou/ai111b/assets/79677946/f327fd4a-272b-492e-a860-e2b40da38c5b)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-16](https://github.com/feliciachou/ai111b/assets/79677946/5814c479-ae41-4131-92c6-b5d679e3aac2)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-17](https://github.com/feliciachou/ai111b/assets/79677946/2fe22bb1-9fc7-426b-9420-07bf9eba90cc)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-18](https://github.com/feliciachou/ai111b/assets/79677946/c8fd30d3-9f8c-475f-b822-b474892ea0fb)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-19](https://github.com/feliciachou/ai111b/assets/79677946/5aac477e-42ce-414f-be83-41e61db32afa)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-20](https://github.com/feliciachou/ai111b/assets/79677946/d75ed06c-72f5-40b6-b3c6-63c6f37843d4)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-21](https://github.com/feliciachou/ai111b/assets/79677946/0b14f63a-f864-48b3-afea-f8ac27d65c23)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-22](https://github.com/feliciachou/ai111b/assets/79677946/d13b0397-39d6-4bb1-8a93-cc0ea4f69f26)
+![8d52cf00d650438c81f06482cc26cbb03bKE7Hu4PfQY1gTm-23](https://github.com/feliciachou/ai111b/assets/79677946/62385e0a-c57d-43a9-9b79-5941d114da4c)
+
 
 ```
 MCTS（蒙特卡洛树搜索）和AlphaZero是人工智能中用于决策和游戏对弈的两种强大技术。它们可以结合起来创建更加高效的AI系统。
