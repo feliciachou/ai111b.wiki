@@ -153,4 +153,4 @@ Yolo3框的中心點<br><br>
 <br><br>
 參考資料<br><br>
 • https://medium.com/analytics-vidhya/understanding-yolo-andimplementing-yolov3-for-object-detection-5f1f748cc63a
-
+<br> ChatGPT
